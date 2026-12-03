@@ -1,0 +1,30 @@
+[
+  {
+    "control_id": "PM-01",
+    "control_name": "Security updates applied",
+    "result": "PASS",
+    "reason": "Both sources show 0 pending security updates",
+    "observed_values": "lynis vulnerable_packages_found=0; apt-check total;security=34;0",
+    "evidence_files": "lynis-report.dat; apt-check.txt; apt-upgradable.txt",
+    "host": "lnx01",
+    "run_id": "20261202T235504Z",
+    "collected_utc": "2026-12-02T23:59:38Z",
+    "evaluated_utc": "2026-12-03T02:56:00Z",
+    "lynis_version": "3.0.9",
+    "evidence_manifest_sha256": "89c4cb9a215b9aaa4e82adb600555f123c1fa815edd198e695c31a9060013b4e"
+  },
+  {
+    "control_id": "LM-01",
+    "control_name": "Audit logging enabled",
+    "result": "FAIL",
+    "reason": "auditd package not installed; auditd service not running; no audit rules loaded",
+    "observed_values": "lynis linux_auditd_running=0; auditd_installed=no; auditd_service=inactive; auditd_rule_count=0",
+    "evidence_files": "lynis-report.dat; auditd-status.txt; auditctl-rules.txt",
+    "host": "lnx01",
+    "run_id": "20261202T235504Z",
+    "collected_utc": "2026-12-02T23:59:38Z",
+    "evaluated_utc": "2026-12-03T02:56:00Z",
+    "lynis_version": "3.0.9",
+    "evidence_manifest_sha256": "89c4cb9a215b9aaa4e82adb600555f123c1fa815edd198e695c31a9060013b4e"
+  }
+]

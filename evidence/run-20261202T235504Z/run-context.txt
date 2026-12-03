@@ -1,0 +1,8 @@
+run_id=20261202T235504Z
+collected_utc=2026-12-02T23:59:38Z
+hostname=lnx01
+os=Ubuntu 24.04.5 LTS
+kernel=6.8.0-151-generic
+lynis_version=3.0.9
+lynis_exit_code=0
+auditor=Johnny Vaughan II

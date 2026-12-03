@@ -1,0 +1,4 @@
+# Evidence must stay byte-for-byte identical so SHA256SUMS keeps verifying.
+evidence/** -text
+# Shell scripts run on Linux and need LF line endings.
+*.sh text eol=lf
