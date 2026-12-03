@@ -1,0 +1,105 @@
+Control ID,Domain,SOX ITGC area,Control description,Frequency,Control type,Nature,Risk addressed,NIST CSF 2.0,ISO 27001:2022,Data requirements,Test procedure,Sample method and size,Pass/fail rule,Test status,Result,Evidence reference,Finding ID
+AC-01,Access,Access to programs and data,"On HR notification of a termination, IT disables the user's network, application, and privileged accounts within 1 business day of the termination date.",Event-driven (per termination),Preventive,Manual,"Terminated users keep access and can read, change, or delete data after separation.",PR.AA-01; PR.AA-05,A.5.18; A.6.5,"1. System-generated HR termination listing for the period, with termination dates.
+2. Account listings from the directory and each in-scope application, with disable and last-logon timestamps.
+3. Access removal tickets.","Design:
+1. Walk through the termination workflow with HR and IT. Confirm the trigger and the 1-business-day standard.
+Operating effectiveness:
+1. Obtain the HR termination listing and validate completeness against payroll.
+2. Select the sample.
+3. For each sampled user, compare the termination date to the disable timestamp in each in-scope system.
+4. Confirm no logon activity after the termination date.","Event-driven: 25 terminations, randomly selected, or the full population if fewer than 25. See Sampling Guide.","PASS: every sampled user's accounts are disabled within 1 business day and show no logon after termination.
+FAIL: any sampled user exceeds 1 business day or shows activity after termination.
+Tolerable deviations: 0.","Designed, not executed (no in-scope population in lab)",Not tested,,
+AC-02,Access,Access to programs and data,"System and application owners review user access quarterly. The reviewer certifies each account and requests removal of inappropriate access, and IT completes removals within 5 business days.",Quarterly,Detective,Manual (IT-dependent),Inappropriate or excessive access persists without detection.,PR.AA-05,A.5.15; A.5.18,"1. System-generated user listing used for each review, with the report parameters (supports completeness and accuracy).
+2. Signed-off review with reviewer name and date.
+3. Removal tickets with completion dates.","Design:
+1. Confirm the reviewer is independent of the access under review and the listing is system-generated.
+Operating effectiveness:
+1. Select the sample quarters.
+2. Validate completeness and accuracy of each listing by re-running the query or reconciling record counts to the source.
+3. Confirm sign-off within 30 days of quarter end.
+4. Trace every removal request to a ticket completed within 5 business days.",Quarterly: 2 quarters. All removal requests within the sampled quarters are tested.,"PASS: both quarters reviewed within 30 days of quarter end by an appropriate reviewer, listings validated, and all removals completed within 5 business days.
+FAIL: any missed or late review, unvalidated listing, or removal not completed.
+Tolerable deviations: 0.","Designed, not executed (no in-scope population in lab)",Not tested,,
+CM-01,Change,Program change,"Production changes are recorded in the change system, tested, and approved by an authorized approver before deployment. Emergency changes are approved retroactively within 2 business days.",Event-driven (per change),Preventive,Manual,Unauthorized or untested changes reach production and affect data integrity or availability.,ID.RA-07; PR.PS-01,A.8.32,"1. System-generated listing of production deployments from the deployment tool or system audit log, not the ticketing system alone.
+2. Change tickets with test evidence, approver, and approval timestamp.
+3. Deployment timestamps.","Design:
+1. Walk through the change workflow and confirm the approval step is enforced.
+Operating effectiveness:
+1. Build the population from deployment logs and reconcile it to change tickets to identify deployments with no ticket.
+2. Select the sample.
+3. Confirm test evidence and approval exist and the approval timestamp precedes deployment.
+4. For emergency changes, confirm retroactive approval within 2 business days.","Event-driven: 25 changes, randomly selected, or the full population if fewer than 25. Every deployment with no ticket is a deviation, whether or not it is sampled.","PASS: every sampled change has documented testing and authorized approval before deployment, and the reconciliation finds no deployment without a ticket.
+FAIL: missing test evidence, missing or late approval, or any deployment without a ticket.
+Tolerable deviations: 0.","Designed, not executed (no in-scope population in lab)",Not tested,,
+CM-02,Change,Program change,Developers can't deploy to production. Production deployment rights are limited to authorized release personnel and approved service accounts.,Continuous (tested at a point in time),Preventive,Automated (access configuration),"A developer moves unapproved code to production, bypassing CM-01.",PR.AA-05,A.5.3; A.8.31,"1. System-generated listing of accounts and groups with production deployment rights.
+2. Developer roster from HR or the engineering org chart.
+3. Service account inventory with owners.","Design:
+1. Inspect the deployment pipeline and production permissions to confirm deployment requires a role developers don't hold.
+Operating effectiveness:
+1. Obtain the full listing of accounts with deployment rights.
+2. Compare it to the developer roster.
+3. Confirm each service account has an owner and is restricted to the pipeline.",Full population of accounts with production deployment rights. No sampling.,"PASS: no developer holds production deployment rights, and every service account with those rights has an owner and is pipeline-only.
+FAIL: any developer with deployment rights, or any unowned or interactive service account.
+Tolerable deviations: 0.","Designed, not executed (no in-scope population in lab)",Not tested,,
+BK-01,Backup,Computer operations,"Scheduled backups of in-scope systems run daily. A failed job generates an alert, and IT resolves or reruns it within 1 business day.",Daily,Detective,Automated (scheduled job) with manual follow-up,"Backups fail without detection, so data can't be recovered after loss or corruption.",PR.DS-11,A.8.13,"1. Backup job configuration showing scope, schedule, retention, and failure alerting.
+2. System-generated job history for the period.
+3. Failure alerts and resolution tickets.","Design:
+1. Inspect job configuration to confirm every in-scope system is covered, the schedule is daily, and failures alert.
+Operating effectiveness:
+1. Obtain job history for the period and validate completeness.
+2. Select the sample days.
+3. For each day, confirm the job succeeded, or that it failed, alerted, and was resolved or rerun within 1 business day.","Daily: 25 days, randomly selected across the period. Configuration inspected once.","PASS: every sampled day shows a successful backup, or a failure that alerted and was resolved within 1 business day.
+FAIL: any missing job, unresolved failure, or failure without an alert.
+Tolerable deviations: 0.","Designed, not executed (no in-scope population in lab)",Not tested,,
+BK-02,Backup,Computer operations,IT performs and documents a restore test of in-scope systems at least once every 12 months and resolves any failure.,Annual,Detective,Manual,Backups exist but can't be restored when needed.,PR.DS-11; RC.RP-03,A.8.13; A.5.30,"1. Restore test plan and results with date, systems restored, and performer.
+2. Validation that restored data was complete, such as record counts or checksums.
+3. Tickets for any failure.","Design:
+1. Confirm the restore test covers each in-scope system and defines success criteria.
+Operating effectiveness:
+1. Inspect the most recent restore test.
+2. Confirm it occurred within the last 12 months.
+3. Confirm restored data was validated against the source and any failure was resolved.",Annual: 1 occurrence (the most recent restore test).,"PASS: a restore test within the last 12 months covers all in-scope systems, with validated results and all failures resolved.
+FAIL: no test in 12 months, incomplete coverage, or unvalidated results.","Designed, not executed (no in-scope population in lab)",Not tested,,
+PM-01,Patching,Computer operations,"Security updates are applied to in-scope Linux servers within 30 days of release. unattended-upgrades applies security updates automatically, and administrators handle any that need manual action.",Continuous (tested at a point in time),Preventive,Automated (unattended-upgrades) with manual follow-up,Known vulnerabilities remain exploitable on in-scope servers.,ID.RA-01; PR.PS-02,A.8.8,"1. Lynis report: PKGS-7392 execution, vulnerable_packages_found, vulnerable_package[] list.
+2. Ubuntu apt-check output (total;security counts).
+3. Full apt upgradable list.
+4. SHA-256 manifest for the run.","Automated test:
+1. Run automation/collect_evidence.sh with sudo on each in-scope host.
+2. Copy the run folder to evidence/.
+3. Run automation/evaluate_controls.py against the run folder.
+The script verifies every file hash before evaluating, confirms Lynis executed PKGS-7392, and compares the Lynis result to apt-check.
+Limitation: the test confirms 0 pending security updates at the time of the run. It does not measure update age against the 30-day SLA.","Full population: every in-scope host (1 host, LNX01). No sampling.","PASS: Lynis executed PKGS-7392, vulnerable_packages_found=0, and apt-check shows 0 security updates.
+FAIL: either source shows a pending security update.
+INCONCLUSIVE: either source didn't run or its output can't be read.","Executed, automated (run 20261202T235504Z)",PASS,evidence/run-20261202T235504Z/,
+PM-02,Patching,Computer operations,"Authenticated vulnerability scans run monthly against in-scope systems. Critical and high findings are ticketed and remediated within SLA (critical 15 days, high 30 days) or covered by an approved exception.",Monthly,Detective,Automated (scan) with manual follow-up,"Vulnerabilities go undetected, or stay open past SLA.",ID.RA-01,A.8.8,"1. Scan schedule and target list, compared to the asset inventory for coverage.
+2. Scan reports for the sampled months.
+3. Remediation tickets with open and close dates.
+4. Approved exceptions with expiry dates.","Design:
+1. Confirm scans are authenticated and the target list matches the asset inventory.
+Operating effectiveness:
+1. Select the sample months.
+2. Confirm each scan ran and covered all in-scope assets.
+3. Trace each critical and high finding to a ticket, and confirm closure within SLA or an approved, unexpired exception.",Monthly: 2 months. All critical and high findings from those scans are tested.,"PASS: both months scanned with full coverage, and every critical and high finding closed within SLA or covered by an approved, unexpired exception.
+FAIL: missed scan, coverage gap, or a finding past SLA without a valid exception.
+Tolerable deviations: 0.","Designed, not executed (no in-scope population in lab)",Not tested,,
+LM-01,Logging,Computer operations,"auditd is installed, running, and loaded with an audit rule set on in-scope Linux servers, so privileged and security-relevant actions are recorded.",Continuous (tested at a point in time),Detective,Automated (system configuration),Privileged and security-relevant actions on the server can't be reconstructed after an incident.,PR.PS-04,A.8.15,"1. Lynis report: ACCT-9628 execution, linux_auditd_running.
+2. auditd package and service status.
+3. Loaded audit rules (auditctl -l).
+4. SHA-256 manifest for the run.","Automated test:
+1. Run automation/collect_evidence.sh with sudo on each in-scope host.
+2. Copy the run folder to evidence/.
+3. Run automation/evaluate_controls.py against the run folder.
+The script verifies every file hash before evaluating, confirms Lynis executed ACCT-9628, and checks the package, service, and rule count independently of Lynis.","Full population: every in-scope host (1 host, LNX01). No sampling.","PASS: auditd installed, service active, Lynis linux_auditd_running=1, and at least 1 audit rule loaded.
+FAIL: any one of those conditions not met. Every unmet condition is listed.
+INCONCLUSIVE: Lynis didn't run ACCT-9628.","Executed, automated (run 20261202T235504Z)",FAIL,evidence/run-20261202T235504Z/,FND-2026-001
+LM-02,Logging,Computer operations,The security team reviews alerts from centralized logs weekly. Events that meet escalation criteria are ticketed and investigated.,Weekly,Detective,Manual (IT-dependent),"Security events are recorded but never reviewed, so incidents go undetected.",DE.AE-02,A.8.16,"1. Log source inventory for the central log platform, compared to in-scope systems.
+2. Weekly review records with reviewer and date.
+3. Escalation tickets with investigation notes.","Design:
+1. Confirm in-scope systems forward logs to the central platform and escalation criteria are documented.
+Operating effectiveness:
+1. Select the sample weeks.
+2. Confirm a documented review occurred each week.
+3. Trace each alert that met escalation criteria to a ticket with investigation notes.",Weekly: 5 weeks.,"PASS: all 5 weeks reviewed and every escalation-level alert ticketed.
+FAIL: any missed week or any escalation-level alert without a ticket.
+Tolerable deviations: 0.","Designed, not executed (no in-scope population in lab). Observation: LNX01 run shows remote_syslog_configured=0, so this host's logs wouldn't reach the central platform.",Not tested,,
