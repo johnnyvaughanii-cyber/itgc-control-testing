@@ -12,7 +12,7 @@ The posting asks for control testing of design and operating effectiveness, defi
 | Define test logic, pass/fail criteria, and data requirements | Workbook columns for each control, and the rules in `automation/evaluate_controls.py` |
 | Source system-generated evidence and validate automated results | `automation/collect_evidence.sh`, the SHA-256 manifest, and the integrity check that runs before any result |
 | Monitor vulnerability management and CIS benchmark compliance | PM-01 (security patching) and LM-01 (audit logging), tested with Lynis and corroborated by a second source |
-| Log findings and guide IT exception submissions | `findings/findings-log.csv` and `findings/EXC-2026-001.md` |
+| Log findings, guide IT exception submissions, and track corrective actions | `findings/findings-log.csv`, `findings/EXC-2026-001.md`, and `findings/FND-2026-001-rca.md` |
 | ISO 27001, NIST CSF 2.0, SOX ITGC | Framework mapping columns for every control in the workbook |
 
 ## What I built
@@ -26,7 +26,7 @@ I automated PM-01 and LM-01 against LNX01, an Ubuntu 24.04.5 LTS virtual machine
 | PM-01 Security updates applied | PASS | Lynis and Ubuntu's apt-check both show 0 pending security updates |
 | LM-01 Audit logging enabled | FAIL | auditd isn't installed, the service isn't running, and no audit rules are loaded |
 
-LM-01 is logged as FND-2026-001 and covered by exception EXC-2026-001 through March 2, 2027. The control result stays FAIL until a retest passes.
+LM-01 is logged as FND-2026-001 and covered by exception EXC-2026-001 through March 2, 2027. The control result stays FAIL until a retest passes. The root cause analysis traces the failure to a build process with no hardening baseline and no compliance check before a host goes into service, and the corrective actions make the collector and evaluator a required build step.
 
 ```
 automation/
@@ -43,6 +43,7 @@ findings/
   findings-log.csv
   exception-register.csv
   EXC-2026-001.md          the exception write-up
+  FND-2026-001-rca.md      root cause analysis and corrective actions
 ```
 
 ## How to run it
